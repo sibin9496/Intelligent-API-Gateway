@@ -1,0 +1,182 @@
+[
+  {
+    "_id": "1777044516341wy2oi",
+    "name": "Require 2FA",
+    "description": "Enable two-factor auth for all users",
+    "value": false,
+    "category": "security",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.341Z"
+  },
+  {
+    "_id": "1777044516368evjof",
+    "name": "Max Login Attempts",
+    "description": "Account lockout threshold",
+    "value": 5,
+    "category": "security",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.368Z"
+  },
+  {
+    "_id": "1777044516397az2c1",
+    "name": "Session Timeout (minutes)",
+    "description": "Auto-logout inactive users after N minutes",
+    "value": 60,
+    "category": "security",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.397Z"
+  },
+  {
+    "_id": "1777044516420uaoj2",
+    "name": "Global Rate Limit",
+    "description": "Maximum requests per minute per API key",
+    "value": 1000,
+    "category": "performance",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.420Z"
+  },
+  {
+    "_id": "1777044516456zqjsg",
+    "name": "Cache TTL (seconds)",
+    "description": "Response cache time-to-live in seconds",
+    "value": 300,
+    "category": "performance",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.456Z"
+  },
+  {
+    "_id": "1777044516482y63hf",
+    "name": "Enable Response Caching",
+    "description": "Cache API responses to improve performance",
+    "value": true,
+    "category": "performance",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.482Z"
+  },
+  {
+    "_id": "17770445165045g7yn",
+    "name": "Maintenance Mode",
+    "description": "Put site in maintenance mode for users",
+    "value": false,
+    "category": "general",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.504Z"
+  },
+  {
+    "_id": "1777044516525qur80",
+    "name": "App Name",
+    "description": "Public-facing gateway display name",
+    "value": "Intelligent API Gateway",
+    "category": "general",
+    "type": "text",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.525Z"
+  },
+  {
+    "_id": "17770445165486agmy",
+    "name": "Support Email",
+    "description": "Email address for user support requests",
+    "value": "support@apigateway.com",
+    "category": "general",
+    "type": "text",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.548Z"
+  },
+  {
+    "_id": "1777044516572ycraa",
+    "name": "Email Alerts Enabled",
+    "description": "Send email notifications for system events",
+    "value": true,
+    "category": "notification",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.572Z"
+  },
+  {
+    "_id": "1777044516606m62l0",
+    "name": "Notify on New User",
+    "description": "Send notification when a new user registers",
+    "value": true,
+    "category": "notification",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.606Z"
+  },
+  {
+    "_id": "17770445166350bhfg",
+    "name": "Notify on API Key Request",
+    "description": "Alert admin when user requests a new API key",
+    "value": true,
+    "category": "notification",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.635Z"
+  },
+  {
+    "_id": "1777044516675v9h0s",
+    "name": "Alert on 500 Errors",
+    "description": "Send alert when server errors spike",
+    "value": true,
+    "category": "alert",
+    "type": "boolean",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.675Z"
+  },
+  {
+    "_id": "1777044516712mvbyd",
+    "name": "Alert Threshold",
+    "description": "Error count per minute before alerting",
+    "value": 10,
+    "category": "alert",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.712Z"
+  },
+  {
+    "_id": "1777044516744i4oxu",
+    "name": "Alert Email Recipients",
+    "description": "Comma-separated list of alert recipient emails",
+    "value": "admin@apigateway.com",
+    "category": "alert",
+    "type": "text",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.744Z"
+  },
+  {
+    "_id": "177704451677610m3q",
+    "name": "Payment Gateway",
+    "description": "choices: Stripe,PayPal,None",
+    "value": "None",
+    "category": "payment",
+    "type": "select",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.776Z"
+  },
+  {
+    "_id": "1777044516804invow",
+    "name": "Currency",
+    "description": "choices: USD,EUR,GBP,INR",
+    "value": "USD",
+    "category": "payment",
+    "type": "select",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.804Z"
+  },
+  {
+    "_id": "1777044516833gs705",
+    "name": "Free Tier Limit",
+    "description": "Max API calls per day on free plan",
+    "value": 1000,
+    "category": "payment",
+    "type": "number",
+    "createdBy": "system",
+    "createdAt": "2026-04-24T15:28:36.833Z"
+  }
+]

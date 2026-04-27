@@ -1,0 +1,183 @@
+[
+  {
+    "_id": "admin_id_001_000000000000",
+    "username": "admin",
+    "email": "admin@test.com",
+    "password": "$2a$10$J2RhoHyeeJMN9ak6ivofOOUUlbuKs8LlN28BMcTEPOeTJe5bKrXwsq",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2026-03-22T20:24:44.665Z"
+  },
+  {
+    "_id": "69ee61ef4a5cc6309acdf750",
+    "username": "god123",
+    "email": "god123@gmail.com",
+    "password": "$2a$10$xYvLo5tTZ/Yu/mXR0sGx6edhg0OcpSHGrgp7XLnlp7bl.pb.sNICy",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-22T20:25:01.649Z"
+  },
+  {
+    "_id": "69ee61ef93cf5d2521b09f29",
+    "username": "ammu22",
+    "email": "ammu22@gmail.com",
+    "password": "$2a$10$ATGGWxmPmvU...b9UIXFae7KwWtwqRizng1nxL8wo.NucJDsX7cEm",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-22T20:29:50.225Z",
+    "notifications": {
+      "emailAlerts": true,
+      "requestLogs": true,
+      "weeklyMail": true,
+      "rateLimit": true
+    }
+  },
+  {
+    "_id": "69ee61ef627639e15b764551",
+    "username": "keerthi22",
+    "email": "keerthi22@gmail.com",
+    "password": "$2a$10$5KKzE9V9MEGzx6T4WW8cTOX2adgI7A/Wa6I8JKCcNfayN8mt9CJzW",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-22T21:14:06.423Z"
+  },
+  {
+    "_id": "69ee61ef7421240870ee2eca",
+    "username": "sagar22",
+    "email": "sagar22@gmail.com",
+    "password": "$2a$10$GA03VQtmIoJdgw8DqyviFeuscerocI.JkgjdpWg6r6srwHgEOoCsi",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T05:10:17.625Z"
+  },
+  {
+    "_id": "69ee61ef9a70b4fd60309f1e",
+    "username": "Sivasakthi",
+    "email": "sivasakthisiva4512@gmail.com",
+    "password": "$2a$10$yh5.KwitSAV5XqjeUd5SIuCj.0uoLNhaRfrLhesQR97thllgzqDgm",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T05:11:33.620Z"
+  },
+  {
+    "_id": "69ee61ef8c723f381ab24f81",
+    "username": "brandnew2",
+    "email": "brandnew2@test.com",
+    "password": "$2a$10$qMks/yRAxO7PDKtlMQ2KqeP7Iq0ksICstlrZLDd035WJflD86zJD6",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T05:22:54.500Z"
+  },
+  {
+    "_id": "69ee61ef52da619763645c93",
+    "username": "navin2",
+    "email": "navin23@gmail.com",
+    "password": "$2a$10$Ry49grXhDCyY7Mv/OCnbCu7fy85TYlDIH.BKEEYkJj0bSVquWAaIK",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T05:25:21.162Z"
+  },
+  {
+    "_id": "69ee61efe5ff501fd1014103",
+    "username": "abu",
+    "email": "abu453@gmail.com",
+    "password": "$2a$10$evKUt9.WKVu6S/7OwdTIiOdMGz2Q2DjkErtpCThf9Bh7MUp90EZ1e",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T05:45:01.334Z"
+  },
+  {
+    "_id": "69ee61eff4b5ee1e68355c4e",
+    "username": "sanoopnarendaran",
+    "email": "sanoopnarendaran@gmail.com",
+    "password": "$2a$10$OVbTh5ucUXCVG8l2orcCJePG3EJd.voiCuqYStRPbZHn6gZ8XdiH.",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T06:05:30.372Z"
+  },
+  {
+    "_id": "69ee61ef5f7b7704caf8986f",
+    "username": "amigos2",
+    "email": "amigos22@gmail.com",
+    "password": "$2a$10$H8YNJuqxYwdFE6D5tNJOAuDOzdjhaoCwSgJzrtz.OmsFcmVSUabz.",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T09:11:26.630Z"
+  },
+  {
+    "_id": "69ee61ef2ac8f796b1de652f",
+    "username": "suganya",
+    "email": "suganya23@gmail.com",
+    "password": "$2a$10$/84BIyGW1zInX62isivoH.xe0RIk8R7.Rd.irOwewBy60coNOM/P.",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-23T09:19:04.175Z"
+  },
+  {
+    "_id": "69ee61ef90624de756b65c07",
+    "username": "testuser2",
+    "email": "testuser2@test.com",
+    "password": "$2a$10$J2RhoHyeeJMN9ak6ivofOOUUlbuKs8LlN28BMcTEPOeTJe5bKrXwsq",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-03-26T10:35:04.571Z"
+  },
+  {
+    "_id": "69ee61efb9ac28f10c0a22d1",
+    "username": "finaltest",
+    "email": "final@test.com",
+    "password": "$2a$10$7JGB3JOt1znLwJb9RXcJj.qG7eZC0jTriiLHJ1./L2gjN/q0SDrVi",
+    "role": "user",
+    "isActive": true,
+    "createdAt": "2026-04-24T10:44:06.658Z"
+  },
+  {
+    "_id": "69ee61ef3893f45a1af4d133",
+    "username": "superadmin",
+    "email": "superadmin@apigateway.com",
+    "password": "$2a$10$.4cPEWEXwvvolhPkm7qh2u9QGEH7bGfTQ.sZ2QCj50qZgqNx5wnDS",
+    "role": "admin",
+    "isActive": true,
+    "plan": "pro",
+    "createdAt": "2026-04-24T20:38:28.382Z"
+  },
+  {
+    "_id": "69ee61ef630ee7f9ff1a4",
+    "username": "admin_user",
+    "email": "admin@admin.com",
+    "password": "$2a$10$tKBbqesBuD19o8Mjrk8UPewQl3DzQ1JZQXB.DumlXGjcvJBTr52Fm",
+    "role": "admin",
+    "isActive": true,
+    "createdAt": "2026-04-26T21:19:15.983Z"
+  },
+  {
+    "_id": "69ee81734a5adbc860f1a893",
+    "username": "sibinsibin",
+    "email": "sibinsibin@gmail.com",
+    "password": "$2a$10$UPfYYClK0h3S/TfLGm7ta.ILLVXi/8i2UJf.kisVVEaRqKMxVUUZW",
+    "role": "admin",
+    "plan": "free",
+    "isActive": true,
+    "createdAt": "2026-04-26T21:19:47.282Z"
+  },
+  {
+    "_id": "69ef848c8c6c5a3fd734a982",
+    "username": "sibi",
+    "email": "sibi22@gmail.com",
+    "password": "$2a$10$kqAF83YkYRjkGlZRDOJAMOh2/NWkF/8zoaymM7ExsoCYGs3pH91gW",
+    "role": "user",
+    "plan": "free",
+    "isActive": true,
+    "createdAt": "2026-04-27T15:45:16.075Z"
+  },
+  {
+    "_id": "69ef8558a6ef65d39e46f9e7",
+    "username": "sibii",
+    "email": "sibii33@gmail.com",
+    "password": "$2a$10$Wj0dyknWQJ1itIkVRVSf9.ir.R71r85z48NNUs4HhCemIVMRErhWO",
+    "role": "user",
+    "plan": "free",
+    "isActive": true,
+    "createdAt": "2026-04-27T15:48:40.686Z"
+  }
+]

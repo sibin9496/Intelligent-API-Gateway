@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Premium Light Theme Variables ────────────────────────── */
+:root {
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #0ea5e9;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-premium: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 font-jakarta antialiased;
+    background-color: var(--background);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold tracking-tight text-slate-800;
+  }
+
+  p { @apply text-slate-600 leading-relaxed; }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-white rounded-3xl border border-slate-100 p-8 shadow-premium
+           transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
+  }
+
+  .btn-premium-primary {
+    @apply px-6 py-2.5 bg-indigo-600 text-white font-semibold rounded-xl text-sm
+           shadow-md shadow-indigo-200/50 hover:bg-indigo-700 hover:-translate-y-0.5
+           hover:shadow-lg transition-all duration-300 
+           active:scale-95 flex items-center justify-center gap-2;
+  }
+
+  .btn-premium-outline {
+    @apply px-6 py-2.5 bg-white border border-slate-200 text-slate-700 font-semibold text-sm
+           rounded-xl hover:bg-slate-50 hover:border-indigo-300 hover:text-indigo-600
+           transition-all duration-300 active:scale-95 hover:-translate-y-0.5
+           flex items-center justify-center gap-2 shadow-sm;
+  }
+
+  .input-field, .input-premium {
+    @apply w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl shadow-sm
+           focus:bg-white focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500
+           transition-all duration-300 outline-none text-slate-800 text-sm;
+  }
+  
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 p-6 shadow-sm
+           transition-all duration-300 hover:shadow-md hover:-translate-y-0.5;
+  }
+  
+  button {
+    @apply transition-all duration-200;
+  }
+
+  /* ── Special Backgrounds ──────────────────────────────────── */
+  .bg-glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/40;
+  }
+
+  .bg-gradient-premium {
+    @apply bg-gradient-to-br from-indigo-50 via-white to-sky-50;
+  }
+}
+
+/* ── Animations ────────────────────────────────────────────── */
+@keyframes revealUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-reveal {
+  animation: revealUp 0.6s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* ── Layout & Footer Fixes (STRICT) ────────────────────────── */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.main-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.footer {
+  width: 100%;
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+/* ── Modal Stability Fix (STRICT) ──────────────────────────── */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  position: relative;
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-lg);
+  max-width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* ── Prevent Layout Shift ─────────────────────────────────── */
+body.modal-open {
+  overflow: hidden;
+  padding-right: 0px; /* Optional: adjust for scrollbar width if needed */
+}
+
+/* ── Maintenance Mode ── */
+.maintenance-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(90deg, #ef4444 0%, #f87171 100%);
+  color: white;
+  text-align: center;
+  padding: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  z-index: 10000;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+  letter-spacing: 0.01em;
+}
+
+.maintenance-blur {
+  pointer-events: none;
+  user-select: none;
+  filter: blur(8px) grayscale(60%);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0.6;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.4s cubic-bezier(0.2, 1, 0.3, 1) both;
+}
