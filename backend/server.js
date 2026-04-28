@@ -20,18 +20,16 @@ const app = express();
 // ─── Middleware ────────────────────────────────────────────────────────────────
 app.use(helmet({ crossOriginResourcePolicy: false }));
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "http://127.0.0.1:5173",
-  "http://localhost:5174",
-  "http://127.0.0.1:5174",
-];
-
 app.use(cors({
   origin: (origin, callback) => {
     // Allow requests with no origin (Postman, curl, server-to-server)
     if (!origin) return callback(null, true);
-    if (allowedOrigins.includes(origin)) return callback(null, true);
+    // Allow localhost in development
+    if (origin.includes('localhost') || origin.includes('127.0.0.1')) return callback(null, true);
+    // Allow all Render.com subdomains in production
+    if (origin.endsWith('.onrender.com')) return callback(null, true);
+    // Allow explicitly configured frontend URL
+    if (process.env.FRONTEND_URL && origin === process.env.FRONTEND_URL) return callback(null, true);
     console.warn("⚠️  CORS blocked origin:", origin);
     callback(new Error("Not allowed by CORS"));
   },
