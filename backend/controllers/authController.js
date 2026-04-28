@@ -3,6 +3,9 @@ import jwt from "jsonwebtoken";
 import User from "../models/User.js";
 import Log from "../models/Log.js";
 import Notification from "../models/Notification.js";
+import OTP from "../models/OTP.js";
+import { sendEmail, getOTPTemplate } from "../utils/emailHelper.js";
+import otpGenerator from "otp-generator";
 
 const signToken = (id, role) =>
   jwt.sign(
@@ -22,7 +25,7 @@ const userPayload = (user) => ({
 // ─── REGISTER ────────────────────────────────────────────────────────────────
 export const register = async (req, res) => {
   try {
-    const { name, username, email, password } = req.body;
+    const { name, username, email, password, otp } = req.body;
 
     // Support either name or username from frontend
     const finalName = name || username || "";
@@ -31,6 +34,16 @@ export const register = async (req, res) => {
     if (!email || !password) {
       return res.status(400).json({ success: false, message: "Email and password are required" });
     }
+
+    // Verify OTP
+    if (!otp) {
+      return res.status(400).json({ success: false, message: "Verification code is required" });
+    }
+    const otpRecord = await OTP.findOne({ email: email.toLowerCase().trim(), otp });
+    if (!otpRecord) {
+      return res.status(400).json({ success: false, message: "Invalid or expired verification code" });
+    }
+
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({ success: false, message: "Invalid email format" });
@@ -43,6 +56,9 @@ export const register = async (req, res) => {
     if (existing) {
       return res.status(400).json({ success: false, message: "An account with this email already exists" });
     }
+
+    // Delete OTP record after successful verification
+    await OTP.deleteOne({ _id: otpRecord._id });
 
     const hashed = await bcrypt.hash(password, 12);
     const user = await User.create({
@@ -235,5 +251,58 @@ export const respondNotification = async (req, res) => {
   } catch (err) {
     console.error("Response error:", err);
     res.status(500).json({ message: "Failed to respond" });
+  }
+};
+
+// ─── OTP FLOW ────────────────────────────────────────────────────────────────
+export const sendOTP = async (req, res) => {
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ success: false, message: "Email is required" });
+
+    // Check if user already exists
+    const existing = await User.findOne({ email: email.toLowerCase().trim() });
+    if (existing) return res.status(400).json({ success: false, message: "Email already registered" });
+
+    // Generate OTP
+    const otp = otpGenerator.generate(6, { 
+      upperCaseAlphabets: false, 
+      specialChars: false, 
+      lowerCaseAlphabets: false,
+      digits: true 
+    });
+
+    // Save to DB
+    await OTP.deleteMany({ email: email.toLowerCase().trim() }); // Clear old ones
+    await OTP.create({ email: email.toLowerCase().trim(), otp });
+
+    // Send Email
+    await sendEmail({
+      email: email.toLowerCase().trim(),
+      subject: "Your Verification Code - Intelligent API Gateway",
+      html: getOTPTemplate(otp)
+    });
+
+    res.json({ success: true, message: "Verification code sent to your email" });
+  } catch (error) {
+    console.error("SEND OTP ERROR:", error);
+    res.status(500).json({ success: false, message: "Failed to send verification code" });
+  }
+};
+
+export const verifyOTP = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+    if (!email || !otp) return res.status(400).json({ success: false, message: "Email and code are required" });
+
+    const record = await OTP.findOne({ email: email.toLowerCase().trim(), otp });
+    if (!record) return res.status(400).json({ success: false, message: "Invalid or expired verification code" });
+
+    // OTP is valid. We can either delete it now or keep it until registration completes.
+    // For "validate before password", we'll just return success.
+    res.json({ success: true, message: "Email verified successfully" });
+  } catch (error) {
+    console.error("VERIFY OTP ERROR:", error);
+    res.status(500).json({ success: false, message: "Verification failed" });
   }
 };

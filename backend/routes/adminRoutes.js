@@ -19,6 +19,7 @@ import {
   impersonateUser,
   getResponses,
   getSentNotifications,
+  getSubscriptions,
 } from '../controllers/adminController.js';
 import {
   getAllApiKeys,
@@ -58,5 +59,8 @@ router.get('/keys', getAllApiKeys);
 router.patch('/keys/:id', validateId(), updateApiKeyStatus);
 router.post('/keys/:id/regenerate', validateId(), regenerateApiKey);
 router.post('/keys/:id/revoke', validateId(), revokeApiKey);
+
+// Subscriptions
+router.get('/subscriptions', getSubscriptions);
 
 export default router;

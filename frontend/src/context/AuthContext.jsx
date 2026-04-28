@@ -40,8 +40,15 @@ export const AuthProvider = ({ children }) => {
             setUser(normalized);
             localStorage.setItem('user', JSON.stringify(normalized));
         } catch (error) {
-            console.warn('fetchUser failed, logging out:', error.message);
-            logout();
+            // Only force logout on a definitive 401 (invalid/expired token)
+            // NOT on network errors or 5xx so we don't kick the user out on server restarts
+            if (error.response?.status === 401) {
+                console.warn('Token invalid/expired — logging out.');
+                logout();
+            } else {
+                console.warn('fetchUser failed (non-auth error):', error.message);
+                // Keep user from localStorage so the session survives temporary outages
+            }
         } finally {
             setLoading(false);
         }
@@ -74,13 +81,15 @@ export const AuthProvider = ({ children }) => {
         setLoading(false);
     };
 
-    const register = async (username, email, password, role = 'user', phone = '', authMethod = 'email') => {
+    const register = async (username, email, password, role = 'user', otp = '') => {
         try {
-            const { data } = await api.post('/auth/register', { username, email, password, role, phone, authMethod });
+            const { data } = await api.post('/auth/register', { username, email, password, role, otp });
             if (data.token) _saveSession(data);
             return data;
         } catch (error) {
-            throw error;
+            // Bubble up a clean error message for the UI
+            const msg = error.response?.data?.message || 'Registration failed. Please try again.';
+            throw new Error(msg);
         }
     };
 
@@ -90,7 +99,9 @@ export const AuthProvider = ({ children }) => {
             if (data.token) _saveSession(data);
             return data;
         } catch (error) {
-            throw error;
+            // Bubble up a clean error message for the UI
+            const msg = error.response?.data?.message || 'Login failed. Please try again.';
+            throw new Error(msg);
         }
     };
 

@@ -17,6 +17,7 @@
     "jsonwebtoken": "^9.0.2",
     "mongodb-memory-server": "^11.0.1",
     "mongoose": "^8.23.1",
+    "nodemailer": "^8.0.7",
     "otp-generator": "^4.0.1",
     "redis": "^4.6.11",
     "uuid": "^13.0.0"

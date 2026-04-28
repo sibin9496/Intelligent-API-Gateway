@@ -12,7 +12,7 @@ export const sendEmail = async (options) => {
     throw new Error('SMTP configuration missing or invalid. Check EMAIL_USER in .env.');
   }
 
-  transporter = nodemailer.createTransport({
+  const transporter = nodemailer.createTransport({
     host: process.env.EMAIL_HOST || process.env.SMTP_HOST || 'smtp.gmail.com',
     port: process.env.EMAIL_PORT || process.env.SMTP_PORT || 587,
     secure: process.env.EMAIL_PORT == 465 || process.env.SMTP_PORT == 465, // true for 465, false for others

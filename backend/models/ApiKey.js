@@ -21,9 +21,10 @@ const apiKeySchema = new mongoose.Schema({
 
 // Virtual: masked key for non-approved keys
 apiKeySchema.virtual('maskedKey').get(function () {
-  if (this.status === 'approved') return this.apiKey;
-  const last4 = this.apiKey ? this.apiKey.slice(-4) : '****';
-  return last4.padStart(this.apiKey ? this.apiKey.length : 16, '*');
+  if (this.status === 'approved' && this.apiKey) return this.apiKey;
+  if (!this.apiKey) return '****************';
+  const last4 = this.apiKey.slice(-4);
+  return last4.padStart(this.apiKey.length, '*');
 });
 
 apiKeySchema.set('toJSON', { virtuals: true });

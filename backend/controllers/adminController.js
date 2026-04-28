@@ -8,6 +8,7 @@ import Log from '../models/Log.js';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import Notification from '../models/Notification.js';
+import Subscription from '../models/Subscription.js';
 
 // Dashboard stats
 export const getDashboardStats = async (req, res) => {
@@ -479,5 +480,15 @@ export const updateSettings = async (req, res) => {
     res.status(200).json({ success: true, message: "Settings updated successfully", settings });
   } catch (error) {
     res.status(500).json({ success: false, message: "Update failed" });
+  }
+};
+
+export const getSubscriptions = async (req, res) => {
+  try {
+    const subscriptions = await Subscription.find().sort({ createdAt: -1 });
+    res.json(subscriptions);
+  } catch (error) {
+    console.error("Get subscriptions error:", error);
+    res.status(500).json({ message: "Failed to fetch subscriptions" });
   }
 };

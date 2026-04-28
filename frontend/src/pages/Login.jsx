@@ -54,8 +54,7 @@ const Login = () => {
       
       setSuccess('Login successful! Welcome back.');
     } catch (err) {
-      const response = err.response?.data;
-      setError(response?.message || 'Invalid credentials');
+      setError(err.message || 'Invalid credentials. Please try again.');
     } finally {
       setLoading(false);
     }
